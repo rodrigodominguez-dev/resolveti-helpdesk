@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Novo chamado | ResolveTI{% endblock %}
+{% block body %}
+<section class="hero"><div><p class="eyebrow">FILA DE ATENDIMENTO</p><h1>Novo chamado</h1><p class="lead-copy">Conte o que aconteceu para facilitar o diagnóstico.</p></div><a class="secondary" href="{{ url_for('tickets') }}">Voltar à fila</a></section>
+<section class="panel form-pad">
+{% if error %}<p class="alert alert-danger" role="alert">{{ error }}</p>{% endif %}
+{% if not people %}<p class="alert alert-info">Antes de abrir um chamado, <a href="{{ url_for('requesters') }}">cadastre um solicitante</a>.</p>{% endif %}
+<form method="post" class="row g-3"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<div class="col-md-8"><label for="title">Título</label><input class="form-control" id="title" name="title" required minlength="3" maxlength="100" value="{{ values.get('title','') }}"></div>
+<div class="col-md-4"><label for="requester_id">Solicitante</label><select class="form-select" id="requester_id" name="requester_id" required><option value="">Selecione</option>
+{% for person in people %}<option value="{{ person.id }}" {% if values.get('requester_id') == person.id|string %}selected{% endif %}>{{ person.name }} · {{ person.department }}</option>{% endfor %}</select></div>
+<div class="col-sm-6"><label for="category">Categoria</label><select class="form-select" id="category" name="category" required><option value="">Selecione</option>{% for value in categories %}<option {% if values.get('category') == value %}selected{% endif %}>{{ value }}</option>{% endfor %}</select></div>
+<div class="col-sm-6"><label for="priority">Prioridade</label><select class="form-select" id="priority" name="priority" required>{% for value,label in priorities.items() %}<option value="{{ value }}" {% if values.get('priority', 'media') == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+<div class="col-12"><label for="description">Descrição</label><textarea class="form-control" id="description" name="description" rows="5" minlength="5" maxlength="1500" required data-count="description-count">{{ values.get('description','') }}</textarea><small id="description-count" class="muted">Até 1.500 caracteres.</small></div>
+<div class="col-12"><button class="primary" type="submit" {% if not people %}disabled{% endif %}>Registrar chamado</button></div></form>
+</section>
+{% endblock %}

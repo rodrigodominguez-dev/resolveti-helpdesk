@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% from '_tickets.html' import ticket_table with context %}
+{% block title %}Painel | ResolveTI{% endblock %}
+{% block body %}
+<section class="hero">
+<div><p class="eyebrow">CENTRAL DE OPERAÇÕES</p><h1>Painel de atendimento</h1><p class="lead-copy">Acompanhe a fila de suporte e o andamento dos chamados em um só lugar.</p></div>
+<a class="primary" href="{{ url_for('ticket_new') }}">+ Novo chamado</a>
+</section>
+<section class="row g-3 stats" aria-label="Indicadores">
+{% for key, headline, detail, symbol in [('total','Total ativo','Chamados não arquivados','01'),('aberto','Abertos','Aguardando atendimento','02'),('em_atendimento','Em atendimento','Em investigação','03'),('resolvido','Resolvidos','Atendimento concluído','04')] %}
+<div class="col-sm-6 col-lg-3"><article class="metric"><span class="metric-icon" aria-hidden="true">{{ symbol }}</span><p>{{ headline }}</p><strong>{{ metrics[key] }}</strong><small>{{ detail }}</small></article></div>
+{% endfor %}
+</section>
+<section class="panel"><div class="section-head"><div><h2>Últimos chamados</h2><p>Chamados mais recentes na fila.</p></div><a class="secondary" href="{{ url_for('tickets') }}">Ver todos →</a></div>{{ ticket_table(recent) }}</section>
+{% endblock %}

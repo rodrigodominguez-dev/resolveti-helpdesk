@@ -1,0 +1,9 @@
+{% macro ticket_table(rows) %}
+{% if rows %}
+<div class="table-responsive"><table class="table align-middle">
+<thead><tr><th scope="col">Protocolo / título</th><th scope="col">Solicitante</th><th scope="col">Categoria</th><th scope="col">Prioridade</th><th scope="col">Status</th></tr></thead>
+<tbody>{% for t in rows %}
+<tr><td><a class="ticket-link" href="{{ url_for('ticket_detail', ticket_id=t.id) }}"><small>{{ t.protocol }}</small>{{ t.title }}</a></td><td>{{ t.requester }}</td><td>{{ t.category }}</td><td><span class="pill {{ t.priority }}">{{ priorities[t.priority] }}</span></td><td><span class="pill {{ t.status }}">{{ statuses[t.status] }}</span></td></tr>
+{% endfor %}</tbody></table></div>
+{% else %}<p class="empty">Nenhum chamado corresponde à consulta.</p>{% endif %}
+{% endmacro %}

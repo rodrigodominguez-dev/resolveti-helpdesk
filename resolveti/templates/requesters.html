@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Solicitantes | ResolveTI{% endblock %}
+{% block body %}
+<section class="hero"><div><p class="eyebrow">CADASTROS</p><h1>Solicitantes</h1><p class="lead-copy">Cadastre as pessoas que podem abrir chamados.</p></div></section>
+<div class="row g-3">
+<div class="col-lg-5"><section class="panel form-pad"><h2>Novo solicitante</h2>
+{% if error %}<p class="alert alert-danger" role="alert">{{ error }}</p>{% endif %}
+<form method="post" class="row g-3"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+{% for field, label in [('name','Nome'),('department','Departamento')] %}
+<div class="col-12"><label for="{{ field }}">{{ label }}</label><input class="form-control" name="{{ field }}" id="{{ field }}" required minlength="2" maxlength="80" value="{{ values.get(field,'') }}"></div>
+{% endfor %}
+<div class="col-12"><button class="primary">Cadastrar solicitante</button></div></form></section></div>
+<div class="col-lg-7"><section class="panel form-pad"><h2>Pessoas cadastradas</h2>
+{% if people %}<ul class="requester-list">{% for person in people %}<li><strong>{{ person.name }}</strong><span>{{ person.department }}</span></li>{% endfor %}</ul>{% else %}<p class="empty">Nenhum solicitante cadastrado.</p>{% endif %}
+</section></div>
+</div>
+{% endblock %}
