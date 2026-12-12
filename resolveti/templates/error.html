@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Solicitação não concluída | ResolveTI{% endblock %}
+{% block body %}
+<section class="hero"><div><p class="eyebrow">CENTRAL DE SUPORTE</p><h1>Não foi possível continuar</h1><p class="lead-copy" role="alert">{{ error }}</p></div><a class="primary" href="{{ url_for('dashboard') }}">Voltar ao painel</a></section>
+{% endblock %}

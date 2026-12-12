@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% from '_tickets.html' import ticket_table with context %}
+{% block title %}Chamados | ResolveTI{% endblock %}
+{% block body %}
+<section class="hero"><div><p class="eyebrow">FILA DE ATENDIMENTO</p><h1>Chamados</h1><p class="lead-copy">Busque por protocolo, título ou solicitante.</p></div><a class="primary" href="{{ url_for('ticket_new') }}">+ Novo chamado</a></section>
+<section class="panel">
+<form class="row g-3 form-pad" method="get">
+<div class="col-lg-4"><label for="q">Busca</label><input id="q" class="form-control" name="q" maxlength="100" placeholder="Ex.: RT-000001" value="{{ filters.get('q', '') }}"></div>
+{% for field, label, values in [('category','Categoria',categories),('priority','Prioridade',priorities),('status','Status',statuses)] %}
+<div class="col-sm-4 col-lg-2"><label for="{{ field }}">{{ label }}</label><select class="form-select" name="{{ field }}" id="{{ field }}"><option value="">Todos</option>
+{% for v in values %}<option value="{{ v }}" {% if filters.get(field) == v %}selected{% endif %}>{{ v if field == 'category' else values[v] }}</option>{% endfor %}
+</select></div>
+{% endfor %}
+<div class="col-lg-2 d-flex align-items-end gap-2"><button class="primary" type="submit">Filtrar</button><a class="secondary" href="{{ url_for('tickets') }}">Limpar</a></div>
+</form>
+{{ ticket_table(tickets) }}
+</section>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}{{ ticket.protocol }} | ResolveTI{% endblock %}
+{% block body %}
+<section class="hero"><div><p class="eyebrow">{{ ticket.protocol }}</p><h1>{{ ticket.title }}</h1><p class="lead-copy">{{ ticket.requester }} · {{ ticket.department }}</p></div><a class="secondary" href="{{ url_for('tickets') }}">Voltar à fila</a></section>
+<div class="row g-3">
+<div class="col-lg-7">
+<section class="panel form-pad detail"><h2>Detalhes do chamado</h2><p class="description">{{ ticket.description }}</p>
+<dl><dt>Status</dt><dd><span class="pill {{ ticket.status }}">{{ statuses[ticket.status] }}</span></dd><dt>Categoria</dt><dd>{{ ticket.category }}</dd><dt>Prioridade</dt><dd>{{ priorities[ticket.priority] }}</dd><dt>Abertura</dt><dd>{{ ticket.opened_at|local_time }}</dd><dt>Resolução</dt><dd>{{ ticket.resolved_at|local_time }}</dd></dl></section>
+<section class="panel form-pad"><h2>Histórico</h2><ol class="timeline">{% for event in ticket.history %}<li><strong>{{ event.action }}</strong><small>{{ event.created_at|local_time }}</small><p>{{ event.note }}</p></li>{% endfor %}</ol></section>
+</div>
+<div class="col-lg-5"><section class="panel form-pad">
+<h2>Atualizar atendimento</h2>{% if error %}<p class="alert alert-danger" role="alert">{{ error }}</p>{% endif %}
+<form method="post" class="row g-3"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+{% for field, label, values in [('status','Status',statuses),('priority','Prioridade',priorities),('category','Categoria',categories)] %}
+<div class="col-12"><label for="{{ field }}">{{ label }}</label><select class="form-select" name="{{ field }}" id="{{ field }}" required>
+{% for v in values %}<option value="{{ v }}" {% if ticket[field] == v %}selected{% endif %}>{{ v if field == 'category' else values[v] }}</option>{% endfor %}
+</select></div>
+{% endfor %}
+<div class="col-12"><label for="note">Nota de atendimento (opcional)</label><textarea class="form-control" name="note" id="note" maxlength="1000" rows="4" data-count="note-count"></textarea><small id="note-count" class="muted">Até 1.000 caracteres.</small></div>
+<div class="col-12"><button class="primary">Salvar atualização</button></div>
+</form></section></div>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+<!doctype html><html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}ResolveTI{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='bootstrap.min.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head><body>
+<a class="skip" href="#main">Pular para conteúdo</a>
+<header class="top"><div class="container bar">
+<a class="brand" href="{{ url_for('dashboard') }}"><span class="mark" aria-hidden="true">R</span> Resolve<span>TI</span></a>
+<nav aria-label="Navegação principal">
+{% for endpoint, label in [('dashboard','Painel'),('tickets','Chamados'),('requesters','Solicitantes')] %}
+<a href="{{ url_for(endpoint) }}" {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>{{ label }}</a>
+{% endfor %}
+</nav><span class="environment"><i aria-hidden="true"></i> Ambiente de demonstração</span>
+</div></header>
+<main class="container shell" id="main">
+{% block body %}{% endblock %}
+</main>
+<footer class="container foot"><span>ResolveTI · Central de suporte</span><span>Projeto educacional · Dados fictícios na demonstração</span></footer>
+</body></html>
